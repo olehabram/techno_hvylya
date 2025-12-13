@@ -1,0 +1,45 @@
+<div class="bg-white rounded-lg shadow p-6 space-y-4">
+  <h1 class="text-2xl font-semibold">Замовлення №<%= @order.id %></h1>
+  <p class="text-sm text-gray-600">Статус: <span class="font-semibold capitalize"><%= @order.status.humanize %></span></p>
+  <p class="text-sm text-gray-600">Оплата: <span class="font-semibold"><%= @order.payment_status %></span></p>
+
+  <div>
+    <h2 class="text-lg font-semibold mb-2">Склад замовлення</h2>
+    <ul class="divide-y">
+      <% @order.order_items.includes(:product).each do |item| %>
+        <li class="py-2 flex justify-between">
+          <span><%= item.product.name %> x <%= item.quantity %></span>
+          <span class="font-semibold"><%= number_to_currency(item.quantity * item.price, unit: "₴") %></span>
+        </li>
+      <% end %>
+    </ul>
+    <p class="text-lg font-semibold mt-3">Разом: <%= number_to_currency(@order.total_price, unit: "₴") %></p>
+  </div>
+
+  <% if @order.delivery_data.present? %>
+    <div class="bg-gray-50 rounded p-4">
+      <h3 class="text-lg font-semibold mb-2">Доставка</h3>
+      <p class="text-sm text-gray-700">ПІБ: <%= @order.delivery_data["full_name"] %></p>
+      <p class="text-sm text-gray-700">Email: <%= @order.delivery_data["email"] %></p>
+      <p class="text-sm text-gray-700">Телефон: <%= @order.delivery_data["phone"] %></p>
+      <p class="text-sm text-gray-700">Місто: <%= @order.delivery_data["city"] %></p>
+      <p class="text-sm text-gray-700">Тип доставки: <%= @order.delivery_data["delivery_type"] %></p>
+      <p class="text-sm text-gray-700">Відділення/адреса: <%= @order.delivery_data["warehouse"] || @order.delivery_data["address"] %></p>
+      <% if @order.delivery_data["comment"].present? %>
+        <p class="text-sm text-gray-700">Коментар: <%= @order.delivery_data["comment"] %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @order.payment_status != "paid" && @order.delivery_data["payment_method"] == "liqpay" && @liqpay_payload.present? %>
+    <div class="bg-green-50 border border-green-200 rounded p-4">
+      <h3 class="text-lg font-semibold mb-2">Оплата онлайн</h3>
+      <p class="text-sm text-gray-700 mb-3">Натисніть, щоб перейти до LiqPay.</p>
+      <%= form_tag @liqpay_payload[:action_url], method: :post do %>
+        <%= hidden_field_tag :data, @liqpay_payload[:data] %>
+        <%= hidden_field_tag :signature, @liqpay_payload[:signature] %>
+        <%= submit_tag "Оплатити через LiqPay", class: "px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

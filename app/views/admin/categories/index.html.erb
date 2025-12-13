@@ -1,0 +1,30 @@
+<div class="bg-white rounded-lg shadow p-6">
+  <div class="flex items-center justify-between mb-4">
+    <h1 class="text-2xl font-semibold">Категорії</h1>
+    <%= link_to "Нова категорія", new_admin_category_path, class: "px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm" %>
+  </div>
+  <table class="min-w-full text-sm">
+    <thead>
+      <tr class="text-left border-b">
+        <th class="py-2">Назва</th>
+        <th class="py-2">Slug</th>
+        <th class="py-2">Батьківська</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y">
+      <% @categories.each do |category| %>
+        <tr>
+          <td class="py-2"><%= category.name %></td>
+          <td class="py-2"><%= category.slug %></td>
+          <td class="py-2"><%= category.parent&.name %></td>
+          <td class="py-2 text-right space-x-2">
+            <%= link_to "Переглянути", admin_category_path(category), class: "text-blue-600 hover:underline" %>
+            <%= link_to "Редагувати", edit_admin_category_path(category), class: "text-sm text-gray-600 hover:underline" %>
+            <%= button_to "Видалити", admin_category_path(category), method: :delete, data: { turbo_confirm: "Видалити категорію?" }, class: "text-sm text-red-600 hover:underline" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

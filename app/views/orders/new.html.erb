@@ -1,0 +1,60 @@
+<div class="bg-white rounded-lg shadow p-6 space-y-6">
+  <h1 class="text-2xl font-semibold">Оформлення замовлення</h1>
+
+  <% if @order.order_items.any? %>
+    <div>
+      <h2 class="text-lg font-semibold mb-2">Ваші товари</h2>
+      <ul class="divide-y">
+        <% @order.order_items.includes(:product).each do |item| %>
+          <li class="py-2 flex justify-between">
+            <span><%= item.product.name %> x <%= item.quantity %></span>
+            <span class="font-semibold"><%= number_to_currency(item.quantity * item.price, unit: "₴") %></span>
+          </li>
+        <% end %>
+      </ul>
+      <p class="text-lg font-semibold mt-3">Разом: <%= number_to_currency(@order.total_price, unit: "₴") %></p>
+    </div>
+  <% end %>
+
+  <%= form_with model: @order, scope: :order, url: orders_path, method: :post, local: true, class: "grid grid-cols-1 md:grid-cols-2 gap-4" do |f| %>
+    <div>
+      <%= f.label :full_name, "ПІБ", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.text_field :full_name, value: @order.delivery_data["full_name"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :email, "Email", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.email_field :email, value: @order.delivery_data["email"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :phone, "Телефон", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.telephone_field :phone, value: @order.delivery_data["phone"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :city, "Місто", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.text_field :city, value: @order.delivery_data["city"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :delivery_type, "Тип доставки", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.select :delivery_type, [["Нова Пошта (відділення)", "nova_poshta_branch"], ["Кур'єр", "courier"]], { selected: @order.delivery_data["delivery_type"] }, class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :warehouse, "Відділення/склад", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.text_field :warehouse, value: @order.delivery_data["warehouse"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div class="md:col-span-2">
+      <%= f.label :address, "Адреса", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.text_field :address, value: @order.delivery_data["address"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :payment_method, "Оплата", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.select :payment_method, [["Оплата онлайн (LiqPay)", "liqpay"], ["Оплата при отриманні", "cod"]], { selected: @order.delivery_data["payment_method"] }, class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div class="md:col-span-2">
+      <%= f.label :comment, "Коментар до замовлення", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.text_area :comment, value: @order.delivery_data["comment"], rows: 3, class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div class="md:col-span-2">
+      <%= f.submit "Підтвердити замовлення", class: "px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+    </div>
+  <% end %>
+</div>

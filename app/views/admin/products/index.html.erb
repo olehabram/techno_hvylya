@@ -1,0 +1,37 @@
+<div class="bg-white rounded-lg shadow p-6">
+  <div class="flex items-center justify-between mb-4">
+    <h1 class="text-2xl font-semibold">Товари</h1>
+    <%= link_to "Новий товар", new_admin_product_path, class: "px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm" %>
+  </div>
+  <table class="min-w-full text-sm">
+    <thead>
+      <tr class="text-left border-b">
+        <th class="py-2">Назва</th>
+        <th class="py-2">SKU</th>
+        <th class="py-2">Категорія</th>
+        <th class="py-2">Ціна</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y">
+      <% @products.each do |product| %>
+        <tr>
+          <td class="py-2">
+            <% if product.image_url.present? %>
+              <%= image_tag product.image_url, alt: product.name, class: "w-16 h-16 object-contain" %>
+            <% end %>
+          </td>
+          <td class="py-2"><%= product.name %></td>
+          <td class="py-2"><%= product.sku %></td>
+          <td class="py-2"><%= product.category.name %></td>
+          <td class="py-2"><%= number_to_currency(product.price, unit: "₴") %></td>
+          <td class="py-2 text-right space-x-2">
+            <%= link_to "Переглянути", admin_product_path(product), class: "text-blue-600 hover:underline" %>
+            <%= link_to "Редагувати", edit_admin_product_path(product), class: "text-sm text-gray-600 hover:underline" %>
+            <%= button_to "Видалити", admin_product_path(product), method: :delete, data: { turbo_confirm: "Видалити товар?" }, class: "text-sm text-red-600 hover:underline" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,63 @@
+<%= form_with model: [:admin, @product], local: true, html: { multipart: true }, class: "space-y-4" do |f| %>
+  <% if @product.errors.any? %>
+    <div class="border border-red-200 bg-red-50 text-red-800 rounded p-3 space-y-1">
+      <% @product.errors.full_messages.each do |msg| %>
+        <p class="text-sm"><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+  <div>
+    <%= f.label :name, "Назва", class: "block text-sm text-gray-700 mb-1" %>
+    <%= f.text_field :name, class: "w-full border rounded px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :sku, "SKU", class: "block text-sm text-gray-700 mb-1" %>
+    <%= f.text_field :sku, class: "w-full border rounded px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :price, "Ціна", class: "block text-sm text-gray-700 mb-1" %>
+    <%= f.number_field :price, step: 0.01, class: "w-full border rounded px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :image_url, "Посилання на фото (image_url)", class: "block text-sm text-gray-700 mb-1" %>
+    <%= f.text_field :image_url, class: "w-full border rounded px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :category_id, "Категорія", class: "block text-sm text-gray-700 mb-1" %>
+    <%= f.select :category_id, options_from_collection_for_select(@categories, :id, :name, @product.category_id), {}, class: "w-full border rounded px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :description, "Опис", class: "block text-sm text-gray-700 mb-1" %>
+    <%= f.text_area :description, rows: 4, class: "w-full border rounded px-3 py-2" %>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <%= label_tag "product[properties][brand]", "Бренд", class: "block text-sm text-gray-700 mb-1" %>
+      <%= text_field_tag "product[properties][brand]", @product.properties["brand"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= label_tag "product[properties][energy_class]", "Енергоклас", class: "block text-sm text-gray-700 mb-1" %>
+      <%= text_field_tag "product[properties][energy_class]", @product.properties["energy_class"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= label_tag "product[properties][load_type]", "Тип завантаження", class: "block text-sm text-gray-700 mb-1" %>
+      <%= text_field_tag "product[properties][load_type]", @product.properties["load_type"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= label_tag "product[properties][capacity]", "Об'єм/місткість", class: "block text-sm text-gray-700 mb-1" %>
+      <%= text_field_tag "product[properties][capacity]", @product.properties["capacity"], class: "w-full border rounded px-3 py-2" %>
+    </div>
+  </div>
+  <div>
+    <%= label_tag "product[properties_json]", "Характеристики (JSON)", class: "block text-sm text-gray-700 mb-1" %>
+    <%= text_area_tag "product[properties_json]", (params.dig(:product, :properties_json).presence || @product.properties.to_json), rows: 4, class: "w-full border rounded px-3 py-2 font-mono text-sm" %>
+    <p class="text-xs text-gray-500 mt-1">Наприклад: {"brand":"Bosch","color":"white"}</p>
+  </div>
+  <div>
+    <%= f.label :images, "Зображення", class: "block text-sm text-gray-700 mb-1" %>
+    <%= f.file_field :images, multiple: true, class: "w-full border rounded px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.submit class: "px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+  </div>
+<% end %>

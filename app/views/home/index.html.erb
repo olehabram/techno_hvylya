@@ -1,0 +1,35 @@
+<div class="space-y-8">
+  <section class="bg-white rounded-lg shadow p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-2xl font-semibold">Категорії</h1>
+      <%= link_to "Переглянути всі", categories_path, class: "text-blue-600 hover:underline" %>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <% @categories.each do |category| %>
+        <div class="border rounded-lg p-4 hover:shadow">
+          <h2 class="text-lg font-semibold mb-2"><%= category.name %></h2>
+          <%= link_to "Перейти в каталог", category_path(category.slug), class: "text-blue-600 hover:underline text-sm" %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="bg-white rounded-lg shadow p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-2xl font-semibold">Популярні товари</h2>
+      <%= link_to "Усі товари", products_path, class: "text-blue-600 hover:underline" %>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      <% @products.each do |product| %>
+        <div class="border rounded-lg p-4 hover:shadow">
+          <% if product.image_url.present? %>
+            <%= image_tag product.image_url, alt: product.name, class: "w-full h-40 object-contain mb-3" %>
+          <% end %>
+          <h3 class="text-lg font-semibold mb-2"><%= product.name %></h3>
+          <p class="text-sm text-gray-600 mb-2"><%= number_to_currency(product.price, unit: "₴") %></p>
+          <%= link_to "Переглянути", product_path(product), class: "inline-block px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm" %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+</div>

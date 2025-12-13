@@ -1,0 +1,24 @@
+<div class="bg-white rounded-lg shadow p-6 max-w-2xl">
+  <h1 class="text-2xl font-semibold mb-4">Зворотний зв'язок</h1>
+  <%= form_with model: @contact_message, local: true, class: "space-y-4" do |f| %>
+    <div>
+      <%= f.label :name, "Ім'я", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.text_field :name, class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :email, "Email", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.email_field :email, class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :subject, "Тема", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.text_field :subject, class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :body, "Повідомлення", class: "block text-sm text-gray-700 mb-1" %>
+      <%= f.text_area :body, rows: 4, class: "w-full border rounded px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.submit "Надіслати", class: "px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+    </div>
+  <% end %>
+</div>
