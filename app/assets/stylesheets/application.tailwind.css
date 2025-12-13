@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+@layer components {
+  .icon-grid {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+  }
+  .icon-grid::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    border-radius: 1px;
+    box-shadow:
+      0 0 0 currentColor,
+      7px 0 0 currentColor,
+      14px 0 0 currentColor,
+      0 7px 0 currentColor,
+      7px 7px 0 currentColor,
+      14px 7px 0 currentColor,
+      0 14px 0 currentColor,
+      7px 14px 0 currentColor,
+      14px 14px 0 currentColor;
+  }
+}

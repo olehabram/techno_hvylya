@@ -1,0 +1,11 @@
+<% return if (defined?(resource) && resource.errors.empty?) && flash[:alert].blank? %>
+<div class="border border-red-200 bg-red-50 text-red-800 rounded-lg p-4 space-y-1 mb-4">
+  <% if defined?(resource) && resource.errors.any? %>
+    <% resource.errors.full_messages.each do |message| %>
+      <p class="text-sm"><%= message %></p>
+    <% end %>
+  <% end %>
+  <% if flash[:alert].present? %>
+    <p class="text-sm"><%= flash[:alert] %></p>
+  <% end %>
+</div>

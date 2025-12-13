@@ -1,0 +1,41 @@
+<div class="min-h-[70vh] flex items-center justify-center px-4">
+  <div class="w-full max-w-md bg-white border border-gray-200 shadow rounded-xl p-6">
+    <div class="mb-6">
+      <h1 class="text-2xl font-semibold text-gray-900">Створити акаунт</h1>
+      <p class="text-sm text-gray-600 mt-1">Зареєструйтесь, щоб оформлювати замовлення швидше та бачити історію покупок.</p>
+    </div>
+
+    <%= render "devise/shared/errors", resource: resource %>
+
+    <%= form_with model: resource, as: resource_name, url: registration_path(resource_name), local: true, class: "space-y-4" do |f| %>
+      <div>
+        <%= f.label :email, "Email", class: "block text-sm text-gray-700 mb-1 font-medium" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full border border-gray-300 rounded-lg px-3 py-2 h-11 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+      </div>
+
+      <div>
+        <%= f.label :password, "Пароль", class: "block text-sm text-gray-700 mb-1 font-medium" %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "w-full border border-gray-300 rounded-lg px-3 py-2 h-11 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+      </div>
+
+      <div>
+        <%= f.label :password_confirmation, "Підтвердження пароля", class: "block text-sm text-gray-700 mb-1 font-medium" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full border border-gray-300 rounded-lg px-3 py-2 h-11 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+      </div>
+
+      <div>
+        <%= f.submit "Створити акаунт", class: "w-full inline-flex justify-center items-center gap-2 px-4 h-11 bg-blue-600 text-white rounded-lg hover:bg-blue-700 shadow-sm" %>
+      </div>
+    <% end %>
+
+    <div class="mt-6 text-sm text-center text-gray-700 space-y-1">
+      <div>
+        Вже є акаунт?
+        <%= link_to "Увійти", new_session_path(resource_name), class: "text-blue-600 hover:underline" %>
+      </div>
+      <% if devise_mapping.recoverable? %>
+        <%= link_to "Забули пароль?", new_password_path(resource_name), class: "text-blue-600 hover:underline" %>
+      <% end %>
+    </div>
+  </div>
+</div>

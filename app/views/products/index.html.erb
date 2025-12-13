@@ -1,40 +1,100 @@
 <div class="space-y-6">
-  <div class="bg-white rounded-lg shadow p-6">
-    <h1 class="text-2xl font-semibold mb-4">Каталог товарів</h1>
-    <%= form_with url: products_path, method: :get, local: true, class: "grid grid-cols-1 md:grid-cols-4 gap-4 items-end" do |f| %>
-      <div>
-        <%= f.label :q, "Пошук", class: "block text-sm text-gray-700 mb-1" %>
-        <%= f.text_field :q, value: params[:q], class: "w-full border rounded px-3 py-2" %>
-      </div>
-      <div>
-        <%= f.label :category_id, "Категорія", class: "block text-sm text-gray-700 mb-1" %>
-        <%= f.select :category_id, options_for_select([["Усі", ""]] + @categories.map { |c| [c.name, c.id] }, selected: params[:category_id]), class: "w-full border rounded px-3 py-2" %>
-      </div>
-      <div>
-        <%= label_tag "properties[energy_class]", "Енергоклас", class: "block text-sm text-gray-700 mb-1" %>
-        <%= text_field_tag "properties[energy_class]", params.dig(:properties, :energy_class), class: "w-full border rounded px-3 py-2" %>
-      </div>
-      <div class="flex items-end">
-        <%= f.submit "Фільтрувати", class: "px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
-      </div>
-    <% end %>
-  </div>
+  <div class="bg-white border border-gray-200 rounded-xl shadow p-6 space-y-4">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-50 text-blue-600 mr-1">
+        <span class="icon-grid shrink-0 pointer-events-none" aria-hidden="true"></span>
+      </span>
+      <h1 class="text-2xl font-semibold text-gray-900">Каталог товарів</h1>
+    </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-    <% @products.each do |product| %>
-      <div class="bg-white border rounded-lg p-4 shadow-sm flex flex-col">
-        <% if product.image_url.present? %>
-          <%= image_tag product.image_url, alt: product.name, class: "w-full h-40 object-contain mb-3" %>
-        <% end %>
-        <h2 class="text-lg font-semibold mb-1"><%= product.name %></h2>
-        <p class="text-sm text-gray-500 mb-2">SKU: <%= product.sku %></p>
-        <p class="text-sm text-gray-600 mb-1">Категорія: <%= product.category.name %></p>
-        <p class="text-lg font-semibold text-green-700 mb-3"><%= number_to_currency(product.price, unit: "₴") %></p>
-        <div class="mt-auto flex items-center gap-2">
-          <%= link_to "Детальніше", product_path(product), class: "px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 text-sm" %>
-          <%= button_to "У корзину", add_to_cart_path(product_id: product.id), method: :post, class: "px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm" %>
+    <%= form_with url: products_path, method: :get, local: true do |f| %>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div>
+          <%= f.label :q, "Пошук", class: "block text-sm text-gray-700 mb-2 font-medium" %>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 5.65 5.65a7.5 7.5 0 0 0 11 11Z" />
+              </svg>
+            </div>
+            <%= f.text_field :q, value: params[:q], class: "w-full h-11 border border-gray-300 rounded-lg pl-10 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500", placeholder: "Назва або SKU" %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :category_id, "Категорія", class: "block text-sm text-gray-700 mb-2 font-medium" %>
+          <div class="flex items-center gap-2 w-full border border-gray-300 rounded-lg px-3 h-11 bg-white focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+            <span class="text-gray-400 shrink-0 pointer-events-none w-10 justify-center flex">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318A2.25 2.25 0 0 0 5.25 11.82h4.318A2.25 2.25 0 0 0 11.82 9.568V5.25A2.25 2.25 0 0 0 9.568 3Zm9.182 0h-4.318A2.25 2.25 0 0 0 12.18 5.25v4.318a2.25 2.25 0 0 0 2.252 2.252h4.318A2.25 2.25 0 0 0 21 9.568V5.25A2.25 2.25 0 0 0 18.75 3Zm-9.182 9.182H5.25A2.25 2.25 0 0 0 3 14.432v4.318A2.25 2.25 0 0 0 5.25 21h4.318A2.25 2.25 0 0 0 11.82 18.75v-4.318a2.25 2.25 0 0 0-2.252-2.25Zm9.182 0h-4.318a2.25 2.25 0 0 0-2.252 2.25v4.318A2.25 2.25 0 0 0 14.432 21h4.318A2.25 2.25 0 0 0 21 18.75v-4.318a2.25 2.25 0 0 0-2.25-2.25Z" />
+              </svg>
+            </span>
+            <%= f.select :category_id,
+              options_for_select([["Усі", ""]] + @categories.map { |c| [c.name, c.id] }, selected: params[:category_id]),
+              {},
+              class: "w-full bg-white border-0 p-0 m-0 pl-12 pr-4 focus:ring-0 focus:outline-none text-gray-900" %>
+          </div>
+        </div>
+
+        <div>
+          <%= label_tag "properties[energy_class]", "Енергоклас", class: "block text-sm text-gray-700 mb-2 font-medium" %>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 7.875 12H12l-1.5 7.5L17.625 12H13.5l1.5-7.5Z" />
+              </svg>
+            </div>
+            <%= text_field_tag "properties[energy_class]", params.dig(:properties, :energy_class), class: "w-full h-11 border border-gray-300 rounded-lg pl-10 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500", placeholder: "Напр. A++" %>
+          </div>
+        </div>
+
+        <div class="flex items-end gap-3">
+          <%= button_tag type: "submit", class: "inline-flex items-center gap-2 px-4 h-11 bg-blue-600 text-white rounded-lg hover:bg-blue-700 shadow-sm" do %>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="w-5 h-5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 5.65 5.65a7.5 7.5 0 0 0 11 11Z" />
+            </svg>
+            <span>Знайти</span>
+          <% end %>
+          <%= link_to "Скинути", products_path, class: "inline-flex items-center gap-2 px-4 h-11 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100" %>
         </div>
       </div>
     <% end %>
   </div>
+
+  <div class="flex items-center justify-between text-sm text-gray-700">
+    <p>Знайдено: <span class="font-semibold"><%= @products.count %></span> товарів</p>
+  </div>
+
+  <% if @products.any? %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <% @products.each do |product| %>
+        <div class="bg-white border rounded-lg p-4 shadow-sm flex flex-col">
+          <% if product.image_url.present? %>
+            <%= image_tag product.image_url, alt: product.name, class: "w-full h-48 object-contain mb-3" %>
+          <% end %>
+          <h2 class="text-lg font-semibold mb-1"><%= product.name %></h2>
+          <p class="text-sm text-gray-500 mb-2">SKU: <%= product.sku %></p>
+          <p class="text-sm text-gray-600 mb-1">Категорія: <%= product.category.name %></p>
+          <p class="text-lg font-semibold text-green-700 mb-3"><%= number_to_currency(product.price, unit: "₴") %></p>
+          <div class="mt-auto flex items-center gap-2">
+            <%= link_to "Детальніше", product_path(product), class: "px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 text-sm" %>
+            <%= button_to "У корзину", add_to_cart_path(product_id: product.id), method: :post, class: "px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-8 text-center space-y-3">
+      <div class="mx-auto w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-9A2.25 2.25 0 0 0 2.25 5.25v9A2.25 2.25 0 0 0 4.5 16.5H9M8.25 21 12 17.25 8.25 13.5M9 7.5h3m-3 3h1.5" />
+        </svg>
+      </div>
+      <p class="text-lg font-semibold text-gray-900">Нічого не знайдено</p>
+      <p class="text-sm text-gray-600">Спробуйте змінити фільтри або скинути пошук.</p>
+      <div>
+        <%= link_to "Скинути фільтри", products_path, class: "inline-flex items-center gap-2 px-4 h-11 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100" %>
+      </div>
+    </div>
+  <% end %>
 </div>

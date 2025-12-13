@@ -25,9 +25,9 @@
   <body>
     <header class="bg-white shadow">
       <div class="container mx-auto px-4 py-4 flex items-center justify-between">
-        <div class="flex items-center space-x-6">
+        <div class="flex items-center gap-6">
           <%= link_to "Техно-Хвиля", root_path, class: "text-xl font-semibold text-blue-600" %>
-          <nav class="flex items-center space-x-4 text-sm text-gray-700">
+          <nav class="hidden md:flex items-center gap-4 text-sm text-gray-700">
             <%= link_to "Каталог", products_path, class: "hover:text-blue-600" %>
             <%= link_to "Категорії", categories_path, class: "hover:text-blue-600" %>
             <%= link_to "Корзина", cart_path, class: "hover:text-blue-600" %>
@@ -41,12 +41,36 @@
         </div>
         <div class="flex items-center space-x-3 text-sm">
           <% if user_signed_in? %>
-            <span class="text-gray-600">Привіт, <%= current_user.first_name.presence || current_user.email %></span>
-            <%= link_to "Вийти", destroy_user_session_path, method: :delete, class: "px-3 py-2 bg-gray-100 rounded hover:bg-gray-200" %>
+            <span class="hidden md:inline text-gray-600">Привіт, <%= current_user.first_name.presence || current_user.email %></span>
+            <%= button_to "Вийти", destroy_user_session_path, method: :delete, data: { turbo_confirm: "Вийти з акаунта?" }, class: "hidden md:inline px-3 py-2 bg-gray-100 rounded hover:bg-gray-200" %>
           <% else %>
-            <%= link_to "Увійти", new_user_session_path, class: "px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
-            <%= link_to "Реєстрація", new_user_registration_path, class: "px-3 py-2 bg-gray-100 rounded hover:bg-gray-200" %>
+            <%= link_to "Увійти", new_user_session_path, class: "hidden md:inline px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+            <%= link_to "Реєстрація", new_user_registration_path, class: "hidden md:inline px-3 py-2 bg-gray-100 rounded hover:bg-gray-200" %>
           <% end %>
+
+          <details class="relative md:hidden">
+            <summary class="list-none flex items-center justify-center w-10 h-10 rounded-md border border-gray-300 text-gray-700 cursor-pointer select-none">
+              <span class="sr-only">Меню</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </summary>
+            <div class="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-md py-2 text-sm">
+              <%= link_to "Каталог", products_path, class: "block px-4 py-2 hover:bg-gray-50" %>
+              <%= link_to "Категорії", categories_path, class: "block px-4 py-2 hover:bg-gray-50" %>
+              <%= link_to "Корзина", cart_path, class: "block px-4 py-2 hover:bg-gray-50" %>
+              <% if user_signed_in? %>
+                <%= link_to "Мої замовлення", account_path, class: "block px-4 py-2 hover:bg-gray-50" %>
+                <%= button_to "Вийти", destroy_user_session_path, method: :delete, data: { turbo_confirm: "Вийти з акаунта?" }, class: "w-full text-left px-4 py-2 hover:bg-gray-50" %>
+              <% else %>
+                <%= link_to "Увійти", new_user_session_path, class: "block px-4 py-2 hover:bg-gray-50" %>
+                <%= link_to "Реєстрація", new_user_registration_path, class: "block px-4 py-2 hover:bg-gray-50" %>
+              <% end %>
+              <% if current_user&.admin? %>
+                <%= link_to "Адмін", admin_root_path, class: "block px-4 py-2 hover:bg-gray-50" %>
+              <% end %>
+            </div>
+          </details>
         </div>
       </div>
     </header>
