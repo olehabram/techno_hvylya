@@ -31,6 +31,7 @@
             <%= link_to "Каталог", products_path, class: "hover:text-blue-600" %>
             <%= link_to "Категорії", categories_path, class: "hover:text-blue-600" %>
             <%= link_to "Корзина", cart_path, class: "hover:text-blue-600" %>
+            <%= link_to "Контакти", new_contact_message_path, class: "hover:text-blue-600" %>
             <% if user_signed_in? %>
               <%= link_to "Мої замовлення", account_path, class: "hover:text-blue-600" %>
             <% end %>
@@ -59,6 +60,7 @@
               <%= link_to "Каталог", products_path, class: "block px-4 py-2 hover:bg-gray-50" %>
               <%= link_to "Категорії", categories_path, class: "block px-4 py-2 hover:bg-gray-50" %>
               <%= link_to "Корзина", cart_path, class: "block px-4 py-2 hover:bg-gray-50" %>
+              <%= link_to "Контакти", new_contact_message_path, class: "block px-4 py-2 hover:bg-gray-50" %>
               <% if user_signed_in? %>
                 <%= link_to "Мої замовлення", account_path, class: "block px-4 py-2 hover:bg-gray-50" %>
                 <%= button_to "Вийти", destroy_user_session_path, method: :delete, data: { turbo_confirm: "Вийти з акаунта?" }, class: "w-full text-left px-4 py-2 hover:bg-gray-50" %>
